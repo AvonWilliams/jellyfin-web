@@ -24,7 +24,8 @@ export enum BrowseMode {
     StoryThemes = 'storythemes',
     PlotElements = 'plotelements',
     Worlds = 'worlds',
-    Styles = 'styles'
+    Styles = 'styles',
+    Showcase = 'showcase'
 }
 
 /**
@@ -32,7 +33,7 @@ export enum BrowseMode {
  * travel in the `pick` search param and end up in the named filter.
  */
 export interface BrowsePicker {
-    filter: 'Years' | 'OfficialRatings' | 'Tags';
+    filter: 'Years' | 'OfficialRatings' | 'Tags' | 'StudioIds';
     /** Curated tag list to intersect against the library's available tags. */
     tagList?: readonly string[];
 }
@@ -45,6 +46,8 @@ export interface BrowseModeDefinition {
     Icon: SvgIconComponent;
     /** Colour of the tile icon. Kept in step with the Android TV client's palette. */
     iconColor: string;
+    /** Explanatory subtitle shown below the label. Only Showcase uses this. */
+    subtitle?: string;
     /** Opens this view rather than the library's default one. */
     view?: LibraryTab;
     /** Applied over the view's default settings; persisted separately per mode. */

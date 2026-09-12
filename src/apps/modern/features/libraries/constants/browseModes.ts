@@ -3,6 +3,7 @@ import { ItemFilter } from '@jellyfin/sdk/lib/generated-client/models/item-filte
 import { ItemSortBy } from '@jellyfin/sdk/lib/generated-client/models/item-sort-by';
 import { SortOrder } from '@jellyfin/sdk/lib/generated-client/models/sort-order';
 import Apps from '@mui/icons-material/Apps';
+import AutoAwesome from '@mui/icons-material/AutoAwesome';
 import Business from '@mui/icons-material/Business';
 import CalendarMonth from '@mui/icons-material/CalendarMonth';
 import Category from '@mui/icons-material/Category';
@@ -26,6 +27,12 @@ import { LibraryTab } from 'types/libraryTab';
 
 import { MOOD_TAGS, PLOT_ELEMENT_TAGS, STORY_THEME_TAGS, STYLE_TAGS, WORLD_TAGS } from './browseTags';
 
+const monthsAgo = (n: number) => {
+    const d = new Date();
+    d.setMonth(d.getMonth() - n);
+    return d.toISOString();
+};
+
 const allMode: BrowseModeDefinition = {
     mode: BrowseMode.All,
     label: 'BrowseModeAll',
@@ -48,7 +55,8 @@ const justAddedMode: BrowseModeDefinition = {
     iconColor: '#4DD0C4',
     settings: {
         SortBy: ItemSortBy.DateCreated,
-        SortOrder: SortOrder.Descending
+        SortOrder: SortOrder.Descending,
+        MinDateLastSaved: monthsAgo(9)
     }
 };
 
@@ -59,7 +67,8 @@ const newReleasesMode: BrowseModeDefinition = {
     iconColor: '#6FB3E0',
     settings: {
         SortBy: ItemSortBy.PremiereDate,
-        SortOrder: SortOrder.Descending
+        SortOrder: SortOrder.Descending,
+        MinPremiereDate: monthsAgo(9)
     }
 };
 
@@ -95,7 +104,7 @@ const studiosMode: BrowseModeDefinition = {
     label: 'Studios',
     Icon: Business,
     iconColor: '#8D9EC6',
-    view: LibraryTab.Studios
+    picker: { filter: 'StudioIds' }
 };
 
 const networksMode: BrowseModeDefinition = {
@@ -195,6 +204,14 @@ const hiddenGemsMode: BrowseModeDefinition = {
     }
 };
 
+const showcaseMode: BrowseModeDefinition = {
+    mode: BrowseMode.Showcase,
+    label: 'Showcase',
+    Icon: AutoAwesome,
+    iconColor: '#FFB300',
+    subtitle: 'Curated collections'
+};
+
 const movieBrowseModes: BrowseModeDefinition[] = [
     allMode,
     trendingMode,
@@ -213,7 +230,8 @@ const movieBrowseModes: BrowseModeDefinition[] = [
     watchAgainMode,
     decadesMode,
     studiosMode,
-    ageRatingMode
+    ageRatingMode,
+    showcaseMode
 ];
 
 const tvBrowseModes: BrowseModeDefinition[] = [
@@ -233,7 +251,8 @@ const tvBrowseModes: BrowseModeDefinition[] = [
     watchAgainMode,
     decadesMode,
     networksMode,
-    ageRatingMode
+    ageRatingMode,
+    showcaseMode
 ];
 
 /**

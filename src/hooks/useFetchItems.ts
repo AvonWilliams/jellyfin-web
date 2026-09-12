@@ -121,10 +121,13 @@ const fetchGetStudios = async (
                 userId: user.Id,
                 includeItemTypes: itemType,
                 fields: [
+                    ItemFields.ChildCount,
+                    ItemFields.RecursiveItemCount,
                     ItemFields.DateCreated,
                     ItemFields.PrimaryImageAspectRatio
                 ],
                 enableImageTypes: [ImageType.Thumb],
+                enableImages: true,
                 parentId: parentId ?? undefined,
                 enableTotalRecordCount: false
             },
